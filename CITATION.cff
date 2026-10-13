@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use these data or code, please cite them as below."
+title: "Group, Bloc or Institution? How BRICS Has Been Studied (2006-2026): data and code"
+authors:
+  - family-names: Guerrero
+    given-names: Mario Guillermo
+    affiliation: "CONICET - Universidad Nacional de San Luis"
+date-released: 2026-10-13
+license: MIT
+repository-code: "https://github.com/lewismgg1992/brics-scoping-review"
+keywords:
+  - BRICS
+  - scoping review
+  - OpenAlex
+  - international institutions
+  - Latin America

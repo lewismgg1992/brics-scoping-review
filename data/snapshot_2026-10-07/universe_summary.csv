@@ -1,0 +1,47 @@
+table,category,works
+total,universe,2880
+period,2006-2008,15
+period,2009-2015,488
+period,2016-2020,751
+period,2021-2023,492
+period,2024-2026,1134
+language,en,2605
+language,pt,184
+language,es,91
+type,article,2384
+type,book-chapter,433
+type,book,58
+type,review,5
+subfield,Political Science and International Relations,1130
+subfield,Economics and Econometrics,796
+subfield,Finance,236
+subfield,Strategy and Management,146
+subfield,Sociology and Political Science,115
+subfield,Development,107
+subfield,"General Economics, Econometrics and Finance",103
+subfield,Law,51
+author_country,RU,411
+author_country,CN,249
+author_country,BR,222
+author_country,IN,192
+author_country,ZA,179
+author_country,US,94
+author_country,TR,88
+author_country,PK,84
+author_country,GB,79
+author_country,ID,63
+author_country,AR,29
+author_country,CL,13
+author_country,MX,10
+author_country,(missing),983
+statistical_sample_e1_by_period,2009-2015,21
+statistical_sample_e1_by_period,2016-2020,52
+statistical_sample_e1_by_period,2021-2023,100
+statistical_sample_e1_by_period,2024-2026,268
+statistical_sample_e1_by_period,Total,442
+spanish_portuguese_by_period,2006-2008,1
+spanish_portuguese_by_period,2009-2015,82
+spanish_portuguese_by_period,2016-2020,85
+spanish_portuguese_by_period,2021-2023,41
+spanish_portuguese_by_period,2024-2026,66
+author_country,(Latin America excluding Brazil),59
