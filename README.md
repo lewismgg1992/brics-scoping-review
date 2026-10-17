@@ -1,4 +1,4 @@
-# Group, Bloc or Institution? How BRICS Has Been Studied (2006-2026)
+# How BRICS Has Been Studied (2006-2026): Approaches, Methodologies, Conceptualizations and Gaps
 
 Data and code for a scoping review of the academic literature on BRICS indexed in
 [OpenAlex](https://openalex.org). The review describes a universe of 2,880 works
