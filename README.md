@@ -22,7 +22,7 @@ Latin American authors by period (query of November 24, 2026).
 | `data/sample/definitions_mechanisms.csv` | Definitions and institutional mechanisms in the 71 works that treat BRICS as a collective actor, with supporting passages (codebook, section 6) |
 | `data/random_sample/random_sample_coded.csv` | The 92 candidates of the random draw, in the order fixed by the seed, with screening and coding of the 40 included works (codebook, section 7) |
 | `data/snapshot_2026-11-24/affiliation_by_period.csv` | Works with at least one author with a Latin American affiliation, by period and language, on the November 2026 download |
-| `docs/round4/` | Protocol of the robustness check and notes on how the random sample was drawn (in Spanish) |
+| `docs/round4/` | Protocol of the robustness check and notes on how the random sample was drawn |
 | `data/sample/excluded.csv` | The 31 candidates excluded during screening, with the reason |
 | `data/sample/corpus_BRICS_OpenAlex_verificado.xlsx` | The author's working spreadsheet (in Spanish), with the coding verified against the full texts on which the article's sample results are based; the CSV files above are exported from it |
 | `data/snapshot_2026-10-07/` | Aggregate figures of the universe and of the vocabulary analysis as reported in the article |
@@ -45,15 +45,14 @@ python scripts/06_sample_tables.py       # Tables 2a, 2b, 2c, 3a, 3b, 4a and 4b
 python scripts/07_random_sample_comparison.py  # Tables 1b, 4e and A6
 ```
 
-The affiliation analysis and the random draw use `scripts/robustez_afiliacion.py`
-(documented in Spanish in its header):
+The affiliation analysis and the random draw use `scripts/robustness_affiliation.py`:
 
 ```bash
-python scripts/robustez_afiliacion.py descargar                     # November download
-python scripts/robustez_afiliacion.py afiliacion --snapshot data/raw/openalex_2026-11-24.jsonl
-python scripts/robustez_afiliacion.py muestra --snapshot data/raw/openalex_2026-11-24.jsonl \
-    --muestra-codificada data/sample/sample_coded.csv --n 40 --semilla 20261124 \
-    --candidatos-por-periodo 2009-2015=24
+python scripts/robustness_affiliation.py fetch                       # November download
+python scripts/robustness_affiliation.py affiliation --snapshot data/raw/openalex_2026-11-24.jsonl
+python scripts/robustness_affiliation.py sample --snapshot data/raw/openalex_2026-11-24.jsonl \
+    --coded-sample data/sample/sample_coded.csv --n 40 --seed 20261124 \
+    --candidates-per-period 2009-2015=24
 ```
 
 `06_sample_tables.py` and `07_random_sample_comparison.py` work from the coded files

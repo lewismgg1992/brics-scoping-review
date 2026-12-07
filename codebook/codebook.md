@@ -4,7 +4,7 @@ Each work in the sample was coded on four dimensions (sections 1 to 4), with its
 bibliographic data recorded separately (section 5). The coding unit is the complete
 work. Each of the 110 works was reviewed individually: in 84 cases the abstract was
 sufficient for an initial coding of the four dimensions (`precoded_from = abstract`),
-and in the remaining 26 the full text had to be read (`precoded_from = Trabajo`). All
+and in the remaining 26 the full text had to be read (`precoded_from = full_text`). All
 codes were then verified against the full text: 79 codes were confirmed and 31
 corrected. The columns named below are those of `data/sample/sample_coded.csv`.
 Section 6 describes the variables on definitions and institutional mechanisms added
@@ -89,35 +89,42 @@ which the work entered the sample (`lang_pt` and `lang_es` are the language stra
 
 Recorded for the 71 works that treat BRICS as a collective actor (every
 conceptualization except `acronym` and `set_of_countries`), to distinguish between
-naming the group and explaining its cooperation. Values are in Spanish, as in the
-coding sheet. Each code is supported by a passage and its page.
+naming the group and explaining its cooperation. Each code is supported by a passage
+and its page. Columns ending in `_es` hold the coder's free-text notes and glosses in
+Spanish, as `theme_open_code_es` and `methodology_open_code_es` do in
+`sample_coded.csv`; quotations in them are in the language of the coded work.
 
 | Column | Values | Rule |
 | --- | --- | --- |
-| `definicion_explicita` | `sí`, `sí (enunciativa)`, `no` | `sí` when the work states what BRICS is with features that delimit the category, including negative delimitation (no founding treaty, secretariat or legal personality). `sí (enunciativa)` when a definition is stated or cited but not developed; it counts as `sí`. A label alone or a list of members is `no`. |
-| `definicion_textual` | text | The definition, with page, or the labels the work uses. |
-| `define_el_concepto` | `sí`, `no` | Whether the work explains the category it applies to BRICS (institution, club, coalition, forum, organization, regime), with its own definition or citing an author. |
-| `definicion_del_concepto` | text | That definition, with page and the author it relies on. |
-| `pregunta_por_mecanismos` | `sí`, `parcial`, `no` | `sí` when the work attributes an identifiable effect to a deliberative space, an information flow or an incentive or rule of BRICS. The effect may concern the coordination of positions, the adjustment of national policies, the members' permanence in the group or the capacity of its organizations. An asserted attribution is enough. `parcial` when a deliberative space is named as an instance of coordination without attributing an effect to it; it counts as `no`. `no` when the work describes summits or rules without linking them to an effect, proposes a mechanism that does not exist or calls BRICS a platform in general terms. |
-| `mecanismo_tipo` | `espacios`, `informacion`, `incentivos` | The institutional element(s) involved, separated by semicolons. |
-| `mecanismo_alcance` | `analizado`, `afirmado`, `mencionado` | `analizado` when the work develops how the mechanism operates, with evidence or its own argument; `afirmado` when it only states the effect; `mencionado` for `parcial`. |
-| `mecanismo_pasaje` | text | Supporting passage with page. |
-| `duda`, `dimension_dudosa`, `observaciones` | text | Doubtful cases and the author's decisions on them. |
+| `defines_brics` | `yes`, `yes_stated`, `no` | `yes` when the work states what BRICS is with features that delimit the category, including negative delimitation (no founding treaty, secretariat or legal personality). `yes_stated` when a definition is stated or cited but not developed; it counts as `yes`. A label alone or a list of members is `no`. |
+| `definition_text_es` | text | The definition, with page, or the labels the work uses. |
+| `defines_concept` | `yes`, `no` | Whether the work explains the category it applies to BRICS (institution, club, coalition, forum, organization, regime), with its own definition or citing an author. |
+| `concept_definition_es` | text | That definition, with page and the author it relies on. |
+| `mechanisms` | `yes`, `partial`, `no` | `yes` when the work attributes an identifiable effect to a deliberative space, an information flow or an incentive or rule of BRICS. The effect may concern the coordination of positions, the adjustment of national policies, the members' permanence in the group or the capacity of its organizations. An asserted attribution is enough. `partial` when a deliberative space is named as an instance of coordination without attributing an effect to it; it counts as `no`. `no` when the work describes summits or rules without linking them to an effect, proposes a mechanism that does not exist or calls BRICS a platform in general terms. |
+| `mechanism_type` | `deliberative_spaces`, `information`, `incentives` | The institutional element(s) involved, separated by semicolons. |
+| `mechanism_scope` | `analyzed`, `asserted`, `mentioned` | `analyzed` when the work develops how the mechanism operates, with evidence or its own argument; `asserted` when it only states the effect; `mentioned` for `partial`. |
+| `mechanism_passage_es` | text | Supporting passage with page. |
+| `doubt`, `doubtful_dimension`, `notes_es` | text | Doubtful cases and the author's decisions on them. |
 
 Precedents applied: a rule of a BRICS institution that affects its capacity counts
-as an incentive (`sí`); values held in common by the members, as opposed to rules,
+as an incentive (`yes`); values held in common by the members, as opposed to rules,
 do not count; a work that attributes explanatory value to the institution as a
-concept counts as `sí`.
+concept counts as `yes`.
 
 ## 7. Random sample (`data/random_sample/random_sample_coded.csv`)
 
 The 92 candidates of the random draw (seed 20261124), in the order fixed by the
-draw, with screening and coding. Column names are in Spanish. Screening applied the
-same criteria as the main sample (`cribado_titulo_resumen` provisional, then
-`cribado_resultado` and `criterio_exclusion` confirmed against the full text).
-Included works were coded from the full text with the categories of sections 1 to 4
-(`enfoque`, `tema_area`, `metodologia`, `conceptualizacion`, `termino_textual`) and,
-for all of them, the variables of section 6. `estado` records whether the candidate
-was within the quota (`en_cuota`, `codificado`), excluded, or a reserve not reached.
-The protocol and the sampling notes, in Spanish, are in `docs/round4/`. Abstracts
-are not included, as in the rest of the repository.
+draw (`period`, `order`), with screening and coding.
+
+| Column | Values | Rule |
+| --- | --- | --- |
+| `status` | `coded`, `excluded`, `excluded_title_abstract`, `reserve_not_reached` | `coded`: included and coded within the period quota; `excluded`: excluded after screening; `excluded_title_abstract`: excluded on title and abstract before the quota was filled; `reserve_not_reached`: listed but not reviewed because the quota was filled earlier. |
+| `screening_title_abstract`, `criterion_title_abstract` | `included`, `excluded`; criterion code | Provisional screening on title and abstract. |
+| `screening_result`, `exclusion_criterion` | `included`, `excluded`; `I1`-`I4`, `E1`-`E6`, `duplicate` | Screening confirmed against the full text. Criteria as in the article; see `docs/round4/random_sample_protocol.md`, section 5.1. |
+| `screening_note_es` | text | Note on the screening decision. |
+| `approach`, `theme_area`, `theme_open_code_es`, `methodology_group`, `conceptualization`, `conceptualization_term` | as in sections 1 to 4 | Coded from the full text (`coded_from = full_text`). |
+| Mechanism and definition columns | as in section 6 | Same rules and values. |
+| `doi`, `source`, `oa_is_oa`, `oa_url`, `author_countries` | from OpenAlex | Added by a query by identifier on November 24, 2026. |
+
+The protocol and the sampling notes are in `docs/round4/`. Abstracts are not
+included, as in the rest of the repository.

@@ -16,10 +16,11 @@ Writes:
     outputs/table4e_definitions_mechanisms.csv
     outputs/table1b_latin_american_affiliation.csv
 
-Rules (protocol in docs/round4/protocolo_muestra_aleatoria.md, section 7):
+Rules (protocol in docs/round4/random_sample_protocol.md, section 7):
 - Collective actor: every conceptualization except set_of_countries and acronym.
-- `sí (enunciativa)` counts as a definition; `parcial` (a deliberative space
-  named without an effect) counts as no mechanism. Both are reported separately.
+- `yes_stated` (a definition stated without development) counts as a
+  definition; `partial` (a deliberative space named without an effect) counts as
+  no mechanism. Both are reported separately.
 - Reweighting: the proportion among the most cited works is the sum of the
   per-period proportions weighted by each period's share of the eligible
   universe of the random draw.
@@ -66,17 +67,17 @@ def load():
         d["actor"] = d["concept"] not in NOT_ACTOR
         if d["actor"]:
             m = mech[r["openalex_id"]]
-            d.update(mechanisms=m["pregunta_por_mecanismos"], scope=m["mecanismo_alcance"],
-                     definition=m["definicion_explicita"], concept_def=m["define_el_concepto"])
+            d.update(mechanisms=m["mechanisms"], scope=m["mechanism_scope"],
+                     definition=m["defines_brics"], concept_def=m["defines_concept"])
         most.append(d)
     rand = []
     for r in read_csv(os.path.join(DATA, "random_sample", "random_sample_coded.csv")):
-        if r["cribado_resultado"] != "incluido":
+        if r["screening_result"] != "included":
             continue
-        d = {"period": r["periodo"], "approach": r["enfoque"], "methodology": r["metodologia"],
-             "concept": r["conceptualizacion"], "mechanisms": r["pregunta_por_mecanismos"],
-             "scope": r["mecanismo_alcance"], "definition": r["definicion_explicita"],
-             "concept_def": r["define_el_concepto"]}
+        d = {"period": r["period"], "approach": r["approach"], "methodology": r["methodology_group"],
+             "concept": r["conceptualization"], "mechanisms": r["mechanisms"],
+             "scope": r["mechanism_scope"], "definition": r["defines_brics"],
+             "concept_def": r["defines_concept"]}
         d["actor"] = d["concept"] not in NOT_ACTOR
         rand.append(d)
     assert len(most) == 90 and len(rand) == 40, (len(most), len(rand))
@@ -88,12 +89,12 @@ INDICATORS = [
     ("No explicit procedure", "all", lambda d: d["methodology"] == "qualitative_no_explicit_procedure"),
     ("Institution", "actor", lambda d: d["concept"] == "institution"),
     ("Group, coalition or bloc", "actor", lambda d: d["concept"] == "group"),
-    ("Attributes effects to mechanisms", "actor", lambda d: d["mechanisms"] == "sí"),
-    ("Analyzes mechanisms", "actor", lambda d: d["mechanisms"] == "sí" and d["scope"] == "analizado"),
-    ("Space named without effect", "actor", lambda d: d["mechanisms"] == "parcial"),
-    ("Defines BRICS", "actor", lambda d: d["definition"].startswith("sí")),
-    ("Definition stated without development", "actor", lambda d: d["definition"] == "sí (enunciativa)"),
-    ("Defines the concept it applies", "actor", lambda d: d["concept_def"] == "sí"),
+    ("Attributes effects to mechanisms", "actor", lambda d: d["mechanisms"] == "yes"),
+    ("Analyzes mechanisms", "actor", lambda d: d["mechanisms"] == "yes" and d["scope"] == "analyzed"),
+    ("Space named without effect", "actor", lambda d: d["mechanisms"] == "partial"),
+    ("Defines BRICS", "actor", lambda d: d["definition"].startswith("yes")),
+    ("Definition stated without development", "actor", lambda d: d["definition"] == "yes_stated"),
+    ("Defines the concept it applies", "actor", lambda d: d["concept_def"] == "yes"),
 ]
 
 
@@ -139,33 +140,33 @@ def table_4e(mech):
         g = mech if c == "total" else [r for r in mech if r["conceptualization"] == c]
         out.append({
             "conceptualization": c, "works": len(g),
-            "defines_brics": sum(r["definicion_explicita"].startswith("sí") for r in g),
-            "defines_concept": sum(r["define_el_concepto"] == "sí" for r in g),
-            "mechanisms_analyzed": sum(r["pregunta_por_mecanismos"] == "sí" and r["mecanismo_alcance"] == "analizado" for r in g),
-            "mechanisms_asserted": sum(r["pregunta_por_mecanismos"] == "sí" and r["mecanismo_alcance"] == "afirmado" for r in g),
-            "space_named_only": sum(r["pregunta_por_mecanismos"] == "parcial" for r in g),
-            "no_mechanism": sum(r["pregunta_por_mecanismos"] == "no" for r in g),
-            "type_spaces": sum(r["pregunta_por_mecanismos"] == "sí" and "espacios" in r["mecanismo_tipo"] for r in g),
-            "type_incentives": sum(r["pregunta_por_mecanismos"] == "sí" and "incentivos" in r["mecanismo_tipo"] for r in g),
-            "type_information": sum(r["pregunta_por_mecanismos"] == "sí" and "informacion" in r["mecanismo_tipo"] for r in g),
+            "defines_brics": sum(r["defines_brics"].startswith("yes") for r in g),
+            "defines_concept": sum(r["defines_concept"] == "yes" for r in g),
+            "mechanisms_analyzed": sum(r["mechanisms"] == "yes" and r["mechanism_scope"] == "analyzed" for r in g),
+            "mechanisms_asserted": sum(r["mechanisms"] == "yes" and r["mechanism_scope"] == "asserted" for r in g),
+            "space_named_only": sum(r["mechanisms"] == "partial" for r in g),
+            "no_mechanism": sum(r["mechanisms"] == "no" for r in g),
+            "type_spaces": sum(r["mechanisms"] == "yes" and "deliberative_spaces" in r["mechanism_type"] for r in g),
+            "type_incentives": sum(r["mechanisms"] == "yes" and "incentives" in r["mechanism_type"] for r in g),
+            "type_information": sum(r["mechanisms"] == "yes" and "information" in r["mechanism_type"] for r in g),
         })
     return out
 
 
 def table_1b():
     out = []
-    for r in read_csv(os.path.join(DATA, "snapshot_2026-11-24", "affiliation_by_period.csv")):
-        if r["conjunto"] != "universo":
+    aff = read_csv(os.path.join(DATA, "snapshot_2026-11-24", "affiliation_by_period.csv"))
+    for r in aff:
+        if r["subset"] != "universe":
             continue
-        no_e1 = [x for x in read_csv(os.path.join(DATA, "snapshot_2026-11-24", "affiliation_by_period.csv"))
-                 if x["conjunto"] == "universo_sin_E1" and x["periodo"] == r["periodo"]][0]
+        no_e1 = [x for x in aff if x["subset"] == "universe_excluding_E1" and x["period"] == r["period"]][0]
         out.append({
-            "period": r["periodo"], "works": r["trabajos"],
-            "with_country_data_pct": round(100 - float(r["pct_sin_dato"]), 1),
-            "with_latin_american_author": r["al_menos_un_autor_AL"],
-            "pct_of_works_with_data": r["pct_AL_con_dato"],
-            "pct_of_works_with_data_excluding_e1": no_e1["pct_AL_con_dato"],
-            "latin_american_author_published_in_english": r["AL_publicados_en_ingles"],
+            "period": r["period"], "works": r["works"],
+            "with_country_data_pct": round(100 - float(r["pct_without_country_data"]), 1),
+            "with_latin_american_author": r["with_latin_american_author"],
+            "pct_of_works_with_data": r["pct_la_of_works_with_data"],
+            "pct_of_works_with_data_excluding_e1": no_e1["pct_la_of_works_with_data"],
+            "latin_american_author_published_in_english": r["la_published_in_english"],
         })
     return out
 
