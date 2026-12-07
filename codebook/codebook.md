@@ -1,9 +1,14 @@
 # Codebook
 
-Each work in the sample was coded on five dimensions. The coding unit is the
-complete work. Codes were first assigned from the abstract (101 works) or the title
-(9 works) and then verified against the full text: 79 codes were confirmed and 31
+Each work in the sample was coded on four dimensions (sections 1 to 4), with its
+bibliographic data recorded separately (section 5). The coding unit is the complete
+work. Each of the 110 works was reviewed individually: in 84 cases the abstract was
+sufficient for an initial coding of the four dimensions (`precoded_from = abstract`),
+and in the remaining 26 the full text had to be read (`precoded_from = Trabajo`). All
+codes were then verified against the full text: 79 codes were confirmed and 31
 corrected. The columns named below are those of `data/sample/sample_coded.csv`.
+Section 6 describes the variables on definitions and institutional mechanisms added
+in the second round of review, and section 7 the coding of the random sample.
 
 ## 1. Approach (`approach`)
 
@@ -79,3 +84,40 @@ Year, language, type of publication, source and country of the first author's
 institution were taken from OpenAlex metadata. `cited_by_count` is the OpenAlex
 count on October 7, 2026, used to rank candidates. `stratum` is the stratum through
 which the work entered the sample (`lang_pt` and `lang_es` are the language strata).
+
+## 6. Definitions and institutional mechanisms (`data/sample/definitions_mechanisms.csv`)
+
+Recorded for the 71 works that treat BRICS as a collective actor (every
+conceptualization except `acronym` and `set_of_countries`), to distinguish between
+naming the group and explaining its cooperation. Values are in Spanish, as in the
+coding sheet. Each code is supported by a passage and its page.
+
+| Column | Values | Rule |
+| --- | --- | --- |
+| `definicion_explicita` | `sí`, `sí (enunciativa)`, `no` | `sí` when the work states what BRICS is with features that delimit the category, including negative delimitation (no founding treaty, secretariat or legal personality). `sí (enunciativa)` when a definition is stated or cited but not developed; it counts as `sí`. A label alone or a list of members is `no`. |
+| `definicion_textual` | text | The definition, with page, or the labels the work uses. |
+| `define_el_concepto` | `sí`, `no` | Whether the work explains the category it applies to BRICS (institution, club, coalition, forum, organization, regime), with its own definition or citing an author. |
+| `definicion_del_concepto` | text | That definition, with page and the author it relies on. |
+| `pregunta_por_mecanismos` | `sí`, `parcial`, `no` | `sí` when the work attributes an identifiable effect to a deliberative space, an information flow or an incentive or rule of BRICS. The effect may concern the coordination of positions, the adjustment of national policies, the members' permanence in the group or the capacity of its organizations. An asserted attribution is enough. `parcial` when a deliberative space is named as an instance of coordination without attributing an effect to it; it counts as `no`. `no` when the work describes summits or rules without linking them to an effect, proposes a mechanism that does not exist or calls BRICS a platform in general terms. |
+| `mecanismo_tipo` | `espacios`, `informacion`, `incentivos` | The institutional element(s) involved, separated by semicolons. |
+| `mecanismo_alcance` | `analizado`, `afirmado`, `mencionado` | `analizado` when the work develops how the mechanism operates, with evidence or its own argument; `afirmado` when it only states the effect; `mencionado` for `parcial`. |
+| `mecanismo_pasaje` | text | Supporting passage with page. |
+| `duda`, `dimension_dudosa`, `observaciones` | text | Doubtful cases and the author's decisions on them. |
+
+Precedents applied: a rule of a BRICS institution that affects its capacity counts
+as an incentive (`sí`); values held in common by the members, as opposed to rules,
+do not count; a work that attributes explanatory value to the institution as a
+concept counts as `sí`.
+
+## 7. Random sample (`data/random_sample/random_sample_coded.csv`)
+
+The 92 candidates of the random draw (seed 20261124), in the order fixed by the
+draw, with screening and coding. Column names are in Spanish. Screening applied the
+same criteria as the main sample (`cribado_titulo_resumen` provisional, then
+`cribado_resultado` and `criterio_exclusion` confirmed against the full text).
+Included works were coded from the full text with the categories of sections 1 to 4
+(`enfoque`, `tema_area`, `metodologia`, `conceptualizacion`, `termino_textual`) and,
+for all of them, the variables of section 6. `estado` records whether the candidate
+was within the quota (`en_cuota`, `codificado`), excluded, or a reserve not reached.
+The protocol and the sampling notes, in Spanish, are in `docs/round4/`. Abstracts
+are not included, as in the rest of the repository.

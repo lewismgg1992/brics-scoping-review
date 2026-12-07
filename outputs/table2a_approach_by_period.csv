@@ -1,6 +1,6 @@
-approach,2006-2008,2009-2015,2016-2020,2021-2023,2024-2026,total
-agenda,1,10,15,14,8,48
-diplomatic,5,11,3,5,3,27
-economic,3,3,5,3,5,19
-theoretical,1,7,3,1,4,16
-total,10,31,26,23,20,110
+approach,2006-2008,2009-2015,2016-2020,2021-2023,2024-2026,period_strata,language_strata,total
+agenda,1,7,11,12,8,39,9,48
+diplomatic,5,5,2,4,3,19,8,27
+economic,3,3,4,3,5,18,1,19
+theoretical,1,5,3,1,4,14,2,16
+total,10,20,20,20,20,90,20,110

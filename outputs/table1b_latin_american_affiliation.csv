@@ -1,0 +1,7 @@
+period,works,with_country_data_pct,with_latin_american_author,pct_of_works_with_data,pct_of_works_with_data_excluding_e1,latin_american_author_published_in_english
+2006-2008,14,50.0,1,14.3,14.3,1
+2009-2015,483,52.2,59,23.4,24.2,14
+2016-2020,782,63.0,84,17.0,18.2,40
+2021-2023,530,74.5,60,15.2,19.5,30
+2024-2026,1649,72.0,119,10.0,12.5,67
+Total,3458,67.5,323,13.8,16.5,152
