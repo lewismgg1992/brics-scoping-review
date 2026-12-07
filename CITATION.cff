@@ -6,13 +6,16 @@ authors:
     given-names: Mario Guillermo
     affiliation: "CONICET - Universidad Nacional de San Luis"
 version: 1.0.0
-doi: 10.5281/zenodo.24955905
+doi: 10.5281/zenodo.24955904
 date-released: 2026-12-07
 license: MIT
 identifiers:
   - type: doi
+    value: 10.5281/zenodo.24955904
+    description: "Zenodo archive, all versions"
+  - type: doi
     value: 10.5281/zenodo.24955905
-    description: "Zenodo archive"
+    description: "Zenodo archive, version 1.0.0"
 repository-code: "https://github.com/lewismgg1992/brics-scoping-review"
 keywords:
   - BRICS

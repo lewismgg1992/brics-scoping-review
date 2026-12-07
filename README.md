@@ -1,6 +1,6 @@
 # How BRICS Has Been Studied (2006-2026): Approaches, Methodologies, Conceptualizations and Gaps
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24955905.svg)](https://doi.org/10.5281/zenodo.24955905)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24955904.svg)](https://doi.org/10.5281/zenodo.24955904)
 
 Data and code for a scoping review of the academic literature on BRICS indexed in
 [OpenAlex](https://openalex.org). The review describes a universe of 2,880 works
@@ -13,8 +13,9 @@ the results obtained from the most cited works, and the share of works with
 Latin American authors by period (query of November 24, 2026).
 
 > **Status.** The article has been accepted for publication in the *Revista Andina de
-> Estudios Políticos*. Each release of this repository is archived in Zenodo:
-> https://doi.org/10.5281/zenodo.24955905
+> Estudios Políticos*. Each release of this repository is archived in Zenodo. The DOI
+> https://doi.org/10.5281/zenodo.24955904 cites all versions and always resolves to
+> the latest one; version 1.0.0 is https://doi.org/10.5281/zenodo.24955905.
 
 ## Contents
 
@@ -106,8 +107,8 @@ belong to their publishers. Any user can rebuild it with step 1.
 ## Citation
 
 Guerrero, M. G. (2026). *How BRICS Has Been Studied (2006-2026): Approaches,
-Methodologies, Conceptualizations and Gaps. Data and code* (Version 1.0.0) [Data set].
-Zenodo. https://doi.org/10.5281/zenodo.24955905
+Methodologies, Conceptualizations and Gaps. Data and code* [Data set].
+Zenodo. https://doi.org/10.5281/zenodo.24955904
 
 See also `CITATION.cff`. Please also cite OpenAlex:
 Priem, J., Piwowar, H., & Orr, R. (2022). OpenAlex: A fully-open index of scholarly
