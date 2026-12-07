@@ -1,7 +1,8 @@
 # Data license
 
 The coding of the sample, the codebook and the derived tables in `data/sample/`,
-`data/snapshot_2026-10-07/`, `codebook/` and `outputs/` are licensed under the
+`data/random_sample/`, `data/snapshot_2026-10-07/`, `data/snapshot_2026-11-24/`,
+`codebook/`, `docs/` and `outputs/` are licensed under the
 Creative Commons Attribution 4.0 International License (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/
 

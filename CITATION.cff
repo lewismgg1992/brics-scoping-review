@@ -5,7 +5,8 @@ authors:
   - family-names: Guerrero
     given-names: Mario Guillermo
     affiliation: "CONICET - Universidad Nacional de San Luis"
-date-released: 2026-10-13
+version: 1.0.0
+date-released: 2026-12-07
 license: MIT
 repository-code: "https://github.com/lewismgg1992/brics-scoping-review"
 keywords:

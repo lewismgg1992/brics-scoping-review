@@ -10,8 +10,9 @@ collective actor, a random sample of 40 works coded with the same rules to check
 the results obtained from the most cited works, and the share of works with
 Latin American authors by period (query of November 24, 2026).
 
-> **Status.** The article is under review. This repository stays private until
-> publication; the citation below will then be completed with the DOI.
+> **Status.** The article has been accepted for publication in the *Revista Andina de
+> Estudios Políticos*. Each release of this repository is archived in Zenodo, which
+> assigns it a DOI (see the badge and `CITATION.cff` once the first release is out).
 
 ## Contents
 

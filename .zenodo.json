@@ -1,0 +1,21 @@
+{
+  "title": "How BRICS Has Been Studied (2006-2026): Approaches, Methodologies, Conceptualizations and Gaps. Data and code",
+  "upload_type": "dataset",
+  "description": "Data and code for a scoping review of the academic literature on BRICS indexed in OpenAlex, accepted for publication in the Revista Andina de Estudios Políticos. The repository describes a universe of 2,880 works (query of October 7, 2026), the coding of a stratified sample of 110 works verified against the full text, the coding of definitions and institutional mechanisms in the 71 works that treat BRICS as a collective actor, a random sample of 40 works used to check the results obtained from the most cited works, the share of works with Latin American authors by period (query of November 24, 2026), and the scripts that reproduce every table in the article. Code is released under the MIT license; coding, codebook and derived tables under CC BY 4.0. Bibliographic metadata come from OpenAlex (CC0); abstracts are not distributed.",
+  "creators": [
+    {
+      "name": "Guerrero, Mario Guillermo",
+      "affiliation": "CONICET - Universidad Nacional de San Luis"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "BRICS",
+    "scoping review",
+    "OpenAlex",
+    "international institutions",
+    "Latin America"
+  ],
+  "language": "eng"
+}
